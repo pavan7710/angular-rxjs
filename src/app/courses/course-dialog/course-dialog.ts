@@ -7,6 +7,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button'
+import { provideNativeDateAdapter } from '@angular/material/core';
+import moment from 'moment';
 
 // import * as moment from 'moment';
 
@@ -26,7 +28,7 @@ import { Course } from '../model/course';
   ],
   templateUrl: './course-dialog.html',
   styleUrls: ['./course-dialog.scss'],
-  providers : [Courses]
+  providers : [Courses , provideNativeDateAdapter()]
 })
 export class CourseDialog implements OnInit {
 
@@ -48,7 +50,7 @@ export class CourseDialog implements OnInit {
     this.form = fb.group({
       description: [course?.description || '', Validators.required],
       category: [course?.category || '', Validators.required],
-      // releasedAt: [moment().toDate(), Validators.required],
+      releasedAt: [moment().toDate(), Validators.required],
       longDescription: [course?.longDescription || '', Validators.required]
     });
   }
