@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Lesson } from './lesson';
+import { LessonDetailComponent } from './lesson-detail-component';
 
-describe('Lesson', () => {
-  let component: Lesson;
-  let fixture: ComponentFixture<Lesson>;
+describe('LessonDetailComponent', () => {
+  let component: LessonDetailComponent;
+  let fixture: ComponentFixture<LessonDetailComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [Lesson]
+      imports: [LessonDetailComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(Lesson);
+    fixture = TestBed.createComponent(LessonDetailComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

@@ -33,26 +33,17 @@ export class CourseCardList implements OnInit {
   }
 
     editCourse(course: Course) {
-
         const dialogConfig = new MatDialogConfig();
-
-        dialogConfig.disableClose = true;
+        dialogConfig.disableClose = false;
         dialogConfig.autoFocus = true;
         dialogConfig.width = "400px";
-
         dialogConfig.data = course;
-
         const dialogRef = this.dialog.open(CourseDialog, dialogConfig);
-
         dialogRef.afterClosed()
-            .pipe(
-                filter(val => !!val),
-                tap(() => this.coursesChanged.emit())
-
-            )
-            .subscribe();
-
-
+          .pipe(
+              filter(val => !!val),
+              tap(() => this.coursesChanged.emit())
+          )
+        .subscribe();
     }
-
 }

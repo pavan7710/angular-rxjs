@@ -1,5 +1,5 @@
 export interface Course {
-     id: string;
+  id: string;
   url:string;
   description: string;
   longDescription: string;

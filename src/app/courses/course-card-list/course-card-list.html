@@ -10,7 +10,7 @@
     </mat-card-content>
     <mat-card-actions class="course-actions">
       <button  mat-raised-button color="primary"
-        [routerLink]="[course.url]" [queryParams]="{couponCode: 'NEW_YEAR'}">
+        [routerLink]="[course.id]" [queryParams]="{lessonUrl: course.url}">
         VIEW COURSE
       </button>
       <button mat-button mat-raised-button color="accent"
