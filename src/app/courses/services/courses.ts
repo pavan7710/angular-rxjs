@@ -21,6 +21,7 @@ export class Courses {
     }
 
     loadAllCourseLessonsSummary(courseUrl:string): Observable<LessonSummary[]> {
+        console.log(courseUrl)
         return this.http.get<LessonSummary[]>('/api/lessons', {
             params: {
                 pageSize: "10000",

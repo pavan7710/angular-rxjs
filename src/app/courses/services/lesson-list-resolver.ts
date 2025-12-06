@@ -5,6 +5,7 @@ import { LessonSummary } from '../model/lesson-summary'
 
 export const lessonListResolver: ResolveFn<LessonSummary[]> = (route, state) => {
   const lessonUrl = route.queryParams['lessonUrl']
+  console.log(inject(Courses).loadAllCourseLessonsSummary(lessonUrl))
   return inject(Courses).loadAllCourseLessonsSummary(lessonUrl)
 };
 
