@@ -6,7 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSelectModule } from '@angular/material/select';
-import { MatButtonModule } from '@angular/material/button'
+import { MatButtonModule } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import moment from 'moment';
 
@@ -24,26 +24,25 @@ import { Course } from '../model/course';
     MatFormFieldModule,
     MatSelectModule,
     ReactiveFormsModule,
-    MatButtonModule
+    MatButtonModule,
   ],
   templateUrl: './course-dialog.html',
   styleUrls: ['./course-dialog.scss'],
-  providers : [Courses , provideNativeDateAdapter()]
+  providers: [Courses, provideNativeDateAdapter()],
 })
 export class CourseDialog implements OnInit {
-
   form: FormGroup;
   course: Course;
 
   ngOnInit(): void {
-    console.log(this.course)
+    console.log(this.course);
   }
 
   constructor(
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<CourseDialog>,
     @Inject(MAT_DIALOG_DATA) course: Course,
-    private courses: Courses
+    private courses: Courses,
   ) {
     this.course = course;
 
@@ -51,21 +50,24 @@ export class CourseDialog implements OnInit {
       description: [course?.description || '', Validators.required],
       category: [course?.category || '', Validators.required],
       releasedAt: [moment().toDate(), Validators.required],
-      longDescription: [course?.longDescription || '', Validators.required]
+      longDescription: [course?.longDescription || '', Validators.required],
     });
   }
 
   save() {
-    // const changes = this.form.value;
+    const changes = this.form.value;
 
-    // // if Courses.saveCourse doesn't exist yet, implement it in the service.
-    // this.courses.saveCourse(this.course.id, changes)
-    //   .subscribe({
-    //     next: () => { /* handle success if needed */ },
-    //     error: () => { /* handle error if needed */ }
-    //   });
+    // if Courses.saveCourse doesn't exist yet, implement it in the service.
+    this.courses.saveCourse(this.course.id, changes).subscribe({
+      next: () => {
+        /* handle success if needed */
+      },
+      error: () => {
+        /* handle error if needed */
+      },
+    });
 
-    // this.dialogRef.close(changes);
+    this.dialogRef.close(changes);
   }
 
   close() {
