@@ -1,12 +1,20 @@
 // ...existing code...
-import { Component, ElementRef, Inject, OnInit, AfterViewInit, ViewChild, inject } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  Inject,
+  OnInit,
+  AfterViewInit,
+  ViewChild,
+  inject,
+} from '@angular/core';
 import { ReactiveFormsModule, FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { MatDialogModule, MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatSelectModule } from '@angular/material/select';
-import { MatButtonModule } from '@angular/material/button'
+import { MatButtonModule } from '@angular/material/button';
 import { provideNativeDateAdapter } from '@angular/material/core';
 import moment from 'moment';
 
@@ -27,27 +35,26 @@ import { fromEvent, Subject } from 'rxjs';
     MatFormFieldModule,
     MatSelectModule,
     ReactiveFormsModule,
-    MatButtonModule
+    MatButtonModule,
   ],
   templateUrl: './course-dialog.html',
   styleUrls: ['./course-dialog.scss'],
-  providers : [Courses , provideNativeDateAdapter()]
+  providers: [Courses, provideNativeDateAdapter()],
 })
-export class CourseDialog implements OnInit , AfterViewInit {
-
+export class CourseDialog implements OnInit, AfterViewInit {
   form: FormGroup;
   course: Course;
-  private host = inject(ElementRef)
+  private host = inject(ElementRef);
 
   @ViewChild('saveButton', { static: false }) saveButton!: ElementRef<HTMLButtonElement>;
-  saveClick$ = new Subject<void>()  
+  saveClick$ = new Subject<void>();
 
   ngOnInit(): void {
-    console.log(this.course)
+    console.log(this.course);
 
     //  subscribe inside the subscribe. it is not a good pratice
     // this.form.valueChanges
-    // .pipe(  
+    // .pipe(
     //   filter( () => this.form.valid )
     // )
     // .subscribe(val =>{
@@ -60,70 +67,64 @@ export class CourseDialog implements OnInit , AfterViewInit {
     //       }
     //     }))
     //     saveCourse$.subscribe()
-    // }) 
-    
-    
+    // })
+
     //  define function seperately
     // this.form.valueChanges
-    // .pipe(  
+    // .pipe(
     //   filter( () => this.form.valid )
     // )
     // .subscribe(val =>{
     //    const saveCourse$ = this.saveCourse(val)
     //     saveCourse$.subscribe()
-    // }) 
-
+    // })
 
     ///////////////////////////////////////////////////////// using concat map ( one after another)
-    this.form.valueChanges
-    .pipe(  
-      filter( () => this.form.valid ),
-      concatMap(changes => this.saveCourse(changes))
-    )
-    .subscribe()
+    // this.form.valueChanges
+    // .pipe(
+    //   filter( () => this.form.valid ),
+    //   concatMap(changes => this.saveCourse(changes))
+    // )
+    // .subscribe()
 
     //////////////////////////////////////////////////////////// using merge map operator
     // this.form.valueChanges
-    // .pipe(  
+    // .pipe(
     //   filter( () => this.form.valid ),
     //   mergeMap(changes => this.saveCourse(changes))
     // )
     // .subscribe()
 
-
     ////////////////////////////////////////////////// exust map
 
-        this.saveClick$
-    .pipe(
-      exhaustMap(() => {
-        return this.saveCourse(this.form.value)
-      } )
-    )
-    .subscribe({
-      next: () => console.log("saved")
-    })
-
-
+    this.saveClick$
+      .pipe(
+        exhaustMap(() => {
+          return this.saveCourse(this.form.value);
+        }),
+      )
+      .subscribe({
+        next: () => console.log('saved'),
+      });
   }
 
-
-
-
-  saveCourse(changes){
-    return fromPromise(fetch(`/api/courses/${this.course.id}` , {
-      method : 'PUT',
-      body : JSON.stringify(changes),
-      headers : {
-        'content-type' : 'application/json'
-      }
-    } ))
+  saveCourse(changes) {
+    return fromPromise(
+      fetch(`/api/courses/${this.course.id}`, {
+        method: 'PUT',
+        body: JSON.stringify(changes),
+        headers: {
+          'content-type': 'application/json',
+        },
+      }),
+    );
   }
 
   constructor(
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<CourseDialog>,
     @Inject(MAT_DIALOG_DATA) course: Course,
-    private courses: Courses
+    private courses: Courses,
   ) {
     this.course = course;
 
@@ -131,12 +132,12 @@ export class CourseDialog implements OnInit , AfterViewInit {
       description: [course?.description || '', Validators.required],
       category: [course?.category || '', Validators.required],
       releasedAt: [moment().toDate(), Validators.required],
-      longDescription: [course?.longDescription || '', Validators.required]
+      longDescription: [course?.longDescription || '', Validators.required],
     });
   }
 
   save() {
-    console.log("clicking")
+    console.log('clicking');
     // const changes = this.form.value;
     // if Courses.saveCourse doesn't exist yet, implement it in the service.
     // this.courses.saveCourse(this.course.id, changes)
@@ -145,18 +146,14 @@ export class CourseDialog implements OnInit , AfterViewInit {
     //     error: () => { /* handle error if needed */ }
     //   });
 
-
     // this.dialogRef.close(changes);
 
-    this.saveClick$.next()
- 
+    this.saveClick$.next();
   }
 
   close() {
     this.dialogRef.close();
   }
-  ngAfterViewInit() : void{
-   
-  }
+  ngAfterViewInit(): void {}
 }
 // ...existing code...
