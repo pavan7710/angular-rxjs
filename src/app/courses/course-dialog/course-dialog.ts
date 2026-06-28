@@ -104,7 +104,9 @@ export class CourseDialog implements OnInit, AfterViewInit {
         }),
       )
       .subscribe({
-        next: () => console.log('saved'),
+        next: () => {
+          this.close();
+        },
       });
   }
 
