@@ -51,6 +51,7 @@ export class CourseDialog implements OnInit, AfterViewInit {
 
   ngOnInit(): void {
     console.log(this.course);
+    // this.form.valueChanges.subscribe(console.log)
 
     //  subscribe inside the subscribe. it is not a good pratice
     // this.form.valueChanges
@@ -68,7 +69,7 @@ export class CourseDialog implements OnInit, AfterViewInit {
     //     }))
     //     saveCourse$.subscribe()
     // })
-
+    // ---------------------------------------------------------------------------------------------------------
     //  define function seperately
     // this.form.valueChanges
     // .pipe(
@@ -78,7 +79,7 @@ export class CourseDialog implements OnInit, AfterViewInit {
     //    const saveCourse$ = this.saveCourse(val)
     //     saveCourse$.subscribe()
     // })
-
+    // -------------------------------------------------------------------------------------------------------------
     ///////////////////////////////////////////////////////// using concat map ( one after another)
     // this.form.valueChanges
     // .pipe(
@@ -156,6 +157,10 @@ export class CourseDialog implements OnInit, AfterViewInit {
   close() {
     this.dialogRef.close();
   }
-  ngAfterViewInit(): void {}
+  ngAfterViewInit(): void {
+    // fromEvent(this.saveButton.nativeElement, 'click')
+    //   .pipe(exhaustMap(() => this.saveCourse(this.form.value)))
+    //   .subscribe();
+  }
 }
 // ...existing code...
