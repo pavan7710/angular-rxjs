@@ -1,0 +1,39 @@
+
+
+<div class="course-card" *ngIf = "course">
+
+    <div class="course-title">
+        {{ cardIndex + '' + course.description }}
+    </div>
+
+
+    <img [src] = "course.iconUrl" alt="Angular Logo" *ngIf = "isImageVisible() ; else noImage" width="300" alt="Angular Logo">
+
+    <ng-template #noImage>
+            <p>No Image available</p>
+    </ng-template>
+
+    <ng-template>
+        <p>No Image is available</p>
+    </ng-template>
+
+
+    <div class="course-category" [ngSwitch] = "course.category" >
+            <div class="category" *ngSwitchCase="'BEGINNER'">
+                Beginner
+            </div>
+
+            <div class="category" *ngSwitchCase="'INTERMEDIATE'">
+                Intermediate
+            </div>
+
+            <div class="category" *ngSwitchCase="'ADVANCED'">
+                Advanced
+            </div>
+
+    </div>
+
+
+    <button  (click) = "some(course)" >View Course</button>
+
+</div>

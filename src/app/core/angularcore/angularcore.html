@@ -1,0 +1,9 @@
+
+
+<div class="courses">
+    <app-angular-course-card  [course] = "course" [cardIndex] = "i + 1"   
+    (courseSelected) = "onCourseSelected($event)"
+    *ngFor = "let course of courses ; index as i ">
+
+    </app-angular-course-card>
+</div>
